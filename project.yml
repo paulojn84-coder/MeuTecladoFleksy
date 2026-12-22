@@ -1,0 +1,30 @@
+name: MeuTecladoFleksy
+options:
+  bundleIdPrefix: com.local.meuteclado
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  MeuTecladoFleksy:
+    type: application
+    platform: iOS
+    sources:
+      - App
+    settings:
+      base:
+        INFOPLIST_FILE: App/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.meuteclado.app
+        GENERATE_INFOPLIST_FILE: NO
+    dependencies:
+      - target: Keyboard
+
+  Keyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Keyboard
+    settings:
+      base:
+        INFOPLIST_FILE: Keyboard/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.meuteclado.keyboard
+        GENERATE_INFOPLIST_FILE: NO
